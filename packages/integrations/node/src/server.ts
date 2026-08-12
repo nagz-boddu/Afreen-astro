@@ -4,6 +4,7 @@ import * as options from 'virtual:astro-node:config';
 import createMiddleware from './middleware.js';
 import { readHeadersJson } from './shared.js';
 import _startServer, { createStandaloneHandler } from './standalone.js';
+import coverageRouter from './routes/coverage/coverage.routes';
 
 setGetEnv((key) => process.env[key]);
 
@@ -23,3 +24,4 @@ export const startServer = () => _startServer(app, options, headersMap);
 if (options.mode === 'standalone' && process.env.ASTRO_NODE_AUTOSTART !== 'disabled') {
 	startServer();
 }
+app.use('/coverage', coverageRouter);

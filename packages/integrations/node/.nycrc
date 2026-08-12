@@ -1,0 +1,17 @@
+{
+  "all": false,
+  "extension": [".js", ".ts"],
+  "include": [
+    "src/server.ts",
+    "src/**/*.js",
+    "src/**/*.ts"
+  ],
+  "exclude": [
+    "**/*.test.js",
+    "**/*.test.ts",
+    "**/__tests__/**",
+    "**/node_modules/**"
+  ],
+  "sourceMap": true,
+  "instrument": true
+}
